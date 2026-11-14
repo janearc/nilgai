@@ -23,15 +23,19 @@ func Write(out io.Writer, name string, columns []fitsio.Column,
 // writeRows emits an empty primary HDU followed by a named binary table
 // with the supplied columns, each row written from its arguments: one, a
 // pointer to a struct, or a value for each column in order.
+//
+// In fitsio v0.3.0, Create, NewPrimaryHDU and a table's Close never return
+// an error; their checks are kept for a version that does, and are named
+// apart so each can be told from the rest.
 func writeRows(out io.Writer, name string, columns []fitsio.Column,
 	rows [][]any) error {
-	file, err := fitsio.Create(out)
-	if err != nil {
-		return err
+	file, noFile := fitsio.Create(out)
+	if noFile != nil {
+		return noFile
 	}
-	primary, err := fitsio.NewPrimaryHDU(nil)
-	if err != nil {
-		return err
+	primary, noPrimary := fitsio.NewPrimaryHDU(nil)
+	if noPrimary != nil {
+		return noPrimary
 	}
 	if err := file.Write(primary); err != nil {
 		return err
@@ -48,8 +52,8 @@ func writeRows(out io.Writer, name string, columns []fitsio.Column,
 	if err := file.Write(table); err != nil {
 		return err
 	}
-	if err := table.Close(); err != nil {
-		return err
+	if unclosed := table.Close(); unclosed != nil {
+		return unclosed
 	}
 	return file.Close()
 }

@@ -192,3 +192,28 @@ func TestUnassociatedOnlyForFermiWithAClass(test *testing.T) {
 		}
 	}
 }
+
+// The boundary is exclusive. A source at exactly the limit is not selected, and
+// a source at the next float above the limit is.
+func TestUnassociatedExcludesTheLimitItself(test *testing.T) {
+	account, _ := loadRealFermi(test)
+	source := blankFermi(test, account, nilgai.Fermi, true)
+	latitude := math.Abs(source.Position().GalacticLatitude())
+	for _, each := range []struct {
+		name  string
+		limit float64
+		want  int
+	}{{"at the limit", latitude, none},
+		{"just inside the limit", math.Nextafter(latitude, math.Inf(positive)),
+			one}} {
+		given := &handed{sources: []nilgai.Source{source}}
+		got := none
+		for range read.Unassociated(given.each, each.limit) {
+			got++
+		}
+		if got != each.want {
+			test.Errorf("%s: %d selected, want %d", each.name, got,
+				each.want)
+		}
+	}
+}

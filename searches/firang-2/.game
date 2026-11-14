@@ -1,0 +1,9 @@
+# vim: set filetype=game:
+# firang 2: every star whose spectrum can be got, read for the ash of
+# rock it has eaten. Run these from this folder: game run NAME.
+
+# The papers firang 2 rests on, from arXiv, into sources/. All but one
+# are in git and none is in a release; this brings them to a reader of
+# one. It keeps what is already there, and asks arXiv for one paper at a
+# time.
+run papers . :: celestial-data papers --into sources --list papers.txt

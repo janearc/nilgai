@@ -24,10 +24,12 @@ var build, built, who, sessions string
 // name comes first.
 const afterName = 1 // defined: the arguments after the program's name
 
+// exit ends the process with the code given. A test stands in for it.
+var exit = os.Exit
+
 // main runs the command with process arguments and standard streams.
 func main() {
-	os.Exit(run(os.Args[afterName:], os.Stdin, os.Stdout, os.Stderr,
-		build))
+	exit(run(os.Args[afterName:], os.Stdin, os.Stdout, os.Stderr, build))
 }
 
 // run calls firang with the arguments, reading from in and writing to
@@ -66,12 +68,14 @@ func toolWith(stamp string, open opener, read ledger) *pzm.Tool {
 		"table")
 	into := pzm.Value("into", 'i', "where to write")
 	screenedFlag := pzm.Value("screened", 's', "the screen's table")
+	reversed := pzm.Switch("reversed", verb.NoShort, "run every star "+
+		"forward instead of back: the control")
 	made.Verb("screen", verb.NoShort, "run every kept star back with "+
 		"both sun speeds", screenPage, "Example_screen", file, runs.screen,
-		numbers, product, into)
+		numbers, product, into, reversed)
 	made.Verb("draws", verb.NoShort, "run the screened stars back across "+
 		"their errors", drawsPage, "Example_draws", file, runs.draws,
-		numbers, product, screenedFlag, into)
+		numbers, product, screenedFlag, into, reversed)
 	made.Verb("validate", verb.NoShort, "throw stars from sgr a* and "+
 		"draw them as gaia would see them", validatePage,
 		"Example_validate", file, runs.validate, numbers, product,

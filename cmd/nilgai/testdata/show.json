@@ -32,10 +32,10 @@
     {"name": "all three, with short flags", "args": ["-c", "{chandra}", "-a", "{allwise}", "-f", "{fermi}", "--ra", "266.4168371", "--dec", "-29.0078106", "-w", "12", "-p", "300"]}
   ],
   "refused": [
-    {"name": "no right ascension", "args": ["--chandra", "{chandra}", "--dec", "-29.0", "--width", "12", "--pixels", "300"], "want": ["--ra"]},
-    {"name": "no declination", "args": ["--chandra", "{chandra}", "--ra", "266.4", "--width", "12", "--pixels", "300"], "want": ["--dec"]},
+    {"name": "no right ascension", "args": ["--chandra", "{chandra}", "--dec", "-29.0", "--width", "12", "--pixels", "300"], "want": ["--ra", "show needs --ra"]},
+    {"name": "no declination", "args": ["--chandra", "{chandra}", "--ra", "266.4", "--width", "12", "--pixels", "300"], "want": ["--dec", "show needs --dec"]},
     {"name": "no width", "args": ["--chandra", "{chandra}", "--ra", "266.4", "--dec", "-29.0", "--pixels", "300"], "want": ["--width"]},
-    {"name": "no pixels", "args": ["--chandra", "{chandra}", "--ra", "266.4", "--dec", "-29.0", "--width", "12"], "want": ["--pixels"]},
+    {"name": "no pixels", "args": ["--chandra", "{chandra}", "--ra", "266.4", "--dec", "-29.0", "--width", "12"], "want": ["--pixels", "show needs --pixels"]},
     {"name": "right ascension not a number", "args": ["--chandra", "{chandra}", "--ra", "north", "--dec", "-29.0", "--width", "12", "--pixels", "300"], "want": ["--ra"]},
     {"name": "declination not a number", "args": ["--chandra", "{chandra}", "--ra", "266.4", "--dec", "south", "--width", "12", "--pixels", "300"], "want": ["--dec"]},
     {"name": "pixels not a number", "args": ["--chandra", "{chandra}", "--ra", "266.4", "--dec", "-29.0", "--width", "12", "--pixels", "wide"], "want": ["--pixels"]},

@@ -178,12 +178,10 @@ func (reading allwiseReading) each(yield func(*nilgai.Source, error) bool) {
 
 // bothColumnsOfEachBand requires both magnitude and uncertainty columns for
 // every selected band and names a missing column in its error. Bands with
-// neither column are unselected; only W1 is required.
+// neither column are unselected; the header check already requires both of
+// W1's, so W1 passes here.
 func bothColumnsOfEachBand(at map[string]int) error {
 	for _, each := range allwiseBands {
-		if each.band == W1 {
-			continue
-		}
 		_, hasMagnitude := at[each.magnitude]
 		_, hasSigma := at[each.sigma]
 		switch {

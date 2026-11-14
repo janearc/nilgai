@@ -10,3 +10,6 @@ in celestial and celestial-data, not in the search.
 
 - [firang](firang/README.md): stars thrown out of the galactic centre,
   read for the blanets they may have eaten there.
+- [firang 2](firang-2/README.md): every star whose spectrum we can get,
+  read for the ash of degenerate lava drops; and galaxies, for rocky
+  bodies torn apart by their black holes. A brief, not yet built.

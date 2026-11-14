@@ -56,6 +56,7 @@ func (runs runner) screen(call pzm.Call) error {
 	if err != nil {
 		return err
 	}
+	at.reversed = call.On("reversed")
 	defer at.made.Close()
 	found, err := at.screen(catalogue, *by)
 	if err != nil {

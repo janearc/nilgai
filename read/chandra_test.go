@@ -255,6 +255,28 @@ func TestChandraNamesTheBadCell(test *testing.T) {
 	}
 }
 
+// TestChandraNumbersEachRow checks that, after two good rows, a row that
+// cannot be read is a RowError that numbers it third, and that a row torn
+// after two good rows is an error that numbers it third too.
+func TestChandraNumbersEachRow(test *testing.T) {
+	table := chandraTable(test)
+	before := chandraHeader + goodRow + "\n" + goodRow + "\n"
+	bad := loadSgrA(test).BadRows[none].Row
+	_, errs := collect(table, strings.NewReader(before+bad+"\n"))
+	var row *nilgai.RowError
+	if len(errs) != one || !errors.As(errs[none], &row) ||
+		row.Row() != thirdRow {
+		test.Errorf("a bad third row: %v, want a RowError for row %d",
+			errs, thirdRow)
+	}
+	torn := "\"" + goodRow + "\n"
+	_, errs = collect(table, strings.NewReader(before+torn))
+	want := fmt.Sprintf("row %d: ", thirdRow)
+	if len(errs) != one || !strings.Contains(errs[none].Error(), want) {
+		test.Errorf("a torn third row: %v, want it to say %q", errs, want)
+	}
+}
+
 // TestChandraStopsWhenAsked checks that the reader does not yield again
 // to a caller that has stopped early.
 func TestChandraStopsWhenAsked(test *testing.T) {

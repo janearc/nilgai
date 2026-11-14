@@ -19,10 +19,12 @@ var build, built, who, sessions string
 // name comes first.
 const afterName = 1
 
+// exit ends the process with the code given. A test stands in for it.
+var exit = os.Exit
+
 // main runs the command with process arguments and standard streams.
 func main() {
-	os.Exit(run(os.Args[afterName:], os.Stdin, os.Stdout, os.Stderr,
-		build))
+	exit(run(os.Args[afterName:], os.Stdin, os.Stdout, os.Stderr, build))
 }
 
 // run calls nilgai with the arguments, reading from in and writing to out

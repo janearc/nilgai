@@ -249,6 +249,24 @@ func TestChandraRefusesFluxesTheRecordRefuses(test *testing.T) {
 	}
 }
 
+// TestReadersSayWhenThereIsNoHeader is an anti-test. Input with no header
+// row, empty or only comments, or whose header row cannot be parsed, is
+// refused with an error that says there is no header, and not as a
+// missing column.
+func TestReadersSayWhenThereIsNoHeader(test *testing.T) {
+	readers := map[string]catalogueReader{
+		"Chandra": chandraTable(test), "AllWISE": allwiseTable(test)}
+	for name, table := range readers {
+		for _, input := range []string{"", "# only a comment\n", "\"x\n"} {
+			sources, errs := collect(table, strings.NewReader(input))
+			if !namesAColumn(sources, errs, "no header") {
+				test.Errorf("%s with %q: %d sources and %v", name, input,
+					len(sources), errs)
+			}
+		}
+	}
+}
+
 // TestAllWISENamesEachColumnItLacks is an anti-test. An AllWISE search
 // that lacks any one of the columns it must select is refused, and the
 // error names the column.

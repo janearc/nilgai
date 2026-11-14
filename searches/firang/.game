@@ -5,8 +5,6 @@
 # don't need to publish these
 omit sources
 exclude sources
-omit reports
-exclude reports
 
 # The product: every Gaia DR3 star with a radial velocity, about 5 GB,
 # as celestial-data asks the archive for it. It needs a session from

@@ -529,3 +529,119 @@ func TestStripOfSkiesIsNotEmpty(test *testing.T) {
 		test.Error("a strip of two skies is empty")
 	}
 }
+
+// fewPoints is how many points a style draws round each ellipse in the
+// test below: one at each end of each axis.
+const fewPoints = 4
+
+// styleNumber returns the number that the shipped style gives under key.
+func styleNumber(test *testing.T, key string) float64 {
+	test.Helper()
+	number, isNumber := shipped(test)[key].(float64)
+	if !isNumber {
+		test.Fatalf("data/sky.json has no number %s", key)
+	}
+	return number
+}
+
+// skyStyled returns the fixture's sky drawn with the shipped style and
+// the keys in set replaced.
+func (read skyFixture) skyStyled(test *testing.T,
+	set map[string]any) *sky.Sky {
+	test.Helper()
+	styled, err := sky.ReadSky(styleWith(test, set), read.centre(test),
+		float64(read.Width), read.Pixels, nilgaiProfiles(test),
+		readerProfile(test))
+	if err != nil {
+		test.Fatal(err)
+	}
+	return styled
+}
+
+// TestDrawPlacesEachPointOfTheEllipseOnce checks where the strokes of an
+// ellipse fall. With four points the strokes are the two ends of each
+// axis and nothing else: the pen puts a stroke on each end, the dot sits
+// at the centre, and no other pixel is inked. Points that went round
+// more or less than once would leave the ends of the minor axis bare, or
+// ink somewhere between the ends.
+func TestDrawPlacesEachPointOfTheEllipseOnce(test *testing.T) {
+	read := loadSky(test)
+	styled := read.skyStyled(test, map[string]any{"points": fewPoints})
+	middle := float64(read.middle())
+	ground := styleColour(test, "ground")
+	ink := inkOf(test, read, nilgai.Chandra)
+	line, dot := styleNumber(test, "line"), styleNumber(test, "dot")
+	want := int(fewPoints*line*line + dot*dot)
+	for _, each := range read.Ellipses {
+		source := read.bigSource(test, nilgai.Chandra, float64(each.Angle))
+		picture := styled.Draw([]nilgai.Source{source}, read.farOff(test))
+		for _, tip := range []offset{each.Major, each.Minor} {
+			for _, sign := range []float64{one, -one} {
+				x := middle + sign*tip.Right
+				y := middle + sign*tip.Down
+				if !inkedNear(picture, x, y, ink) {
+					test.Errorf("%s: no ink at (%.1f, %.1f)", each.Name,
+						x, y)
+				}
+			}
+		}
+		if got := notGround(picture, ground); got != want {
+			test.Errorf("%s: %d pixels inked, want %d: four strokes "+
+				"and the dot", each.Name, got, want)
+		}
+	}
+}
+
+// TestDrawPlacesTheCrossAtTheEndsOfAnArmThatIsNotWhole checks that the
+// pen steps from the near end of each arm, a pixel at a time, and stops
+// at the last whole step inside the arm. A cross of 0.0415 of 600 pixels
+// has arms of 24.9 pixels. The pen runs from 24.9 pixels before the
+// middle to 24.1 after it, and a stroke two pixels wide that is centred on
+// a place covers the pixel the place rounds to, less one, and the next. So
+// each arm inks the 26 pixels before the middle's pixel and 24 after it,
+// and nothing beyond. Drawn from the far end, the arms would run 25 and
+// 25.
+func TestDrawPlacesTheCrossAtTheEndsOfAnArmThatIsNotWhole(test *testing.T) {
+	const (
+		share  = 0.0415 // the arm as a share of the picture's width
+		before = 26     // pixels inked before the middle's pixel
+		after  = 24     // pixels inked after the middle's pixel
+	)
+	read := loadSky(test)
+	styled := read.skyStyled(test, map[string]any{"cross": share})
+	picture := styled.Draw(nil, read.centre(test))
+	mark := markInk(test, read)
+	middle := read.middle()
+	inked := map[image.Point]bool{}
+	for _, along := range []int{-before, after} {
+		inked[image.Pt(middle+along, middle)] = true
+		inked[image.Pt(middle, middle+along)] = true
+	}
+	for _, along := range []int{-before - one, after + one} {
+		inked[image.Pt(middle+along, middle)] = false
+		inked[image.Pt(middle, middle+along)] = false
+	}
+	for at, want := range inked {
+		if got := rgbAt(picture, at.X, at.Y) == mark; got != want {
+			test.Errorf("%v is the mark: %v, want %v", at, got, want)
+		}
+	}
+}
+
+// TestDrawDrawsNoCrossWithAnArmBelowNone is an anti-test. A style whose
+// cross share is under none has an arm of less than none pixels, and its
+// mark is not drawn at all. A share of -0.0005 of 600 pixels is an arm
+// of -0.3 of a pixel, which a count cut toward zero would round up to a
+// step of the pen. With no sources, any pixel that is not the ground
+// would be the mark.
+func TestDrawDrawsNoCrossWithAnArmBelowNone(test *testing.T) {
+	const share = -0.0005 // the arm as a share of the picture's width
+	read := loadSky(test)
+	styled := read.skyStyled(test, map[string]any{"cross": share})
+	picture := styled.Draw(nil, read.centre(test))
+	ground := styleColour(test, "ground")
+	if marked := notGround(picture, ground); marked != none {
+		test.Errorf("%d pixels inked for a cross with an arm below none",
+			marked)
+	}
+}

@@ -1,0 +1,9 @@
+# firang 2's papers, by arXiv id, for game run papers. sources.yaml
+# says what each one is and how much of it has been read.
+2605.19241v2  # Mishra et al. 2026
+2406.06705v2  # Miquelarena et al. 2024
+1603.01245v1  # Yana Galarza et al. 2016
+0909.0948v1   # Asplund et al. 2009
+1708.08718v1  # Wang et al. 2018
+0901.1149v2   # Lodders et al. 2009
+1511.01206v1  # Lei et al. 2016

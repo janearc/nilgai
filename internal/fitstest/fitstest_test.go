@@ -5,6 +5,7 @@ import (
 	"errors"
 	"math"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/astrogo/fitsio"
@@ -191,7 +192,7 @@ func (out *shortWriter) Write(given []byte) (int, error) {
 
 // the anti-test: a table is not written to a writer that refuses its
 // first block or its second, nor with a column fitsio cannot make; each
-// is refused. fitsio takes any row it is given, so no row is refused.
+// is refused. A row that does not fit has a test of its own below.
 func TestATableThatCannotBeWrittenIsRefused(test *testing.T) {
 	columns := []fitsio.Column{{Name: "Size", Format: "E"}}
 	type row struct {
@@ -207,5 +208,53 @@ func TestATableThatCannotBeWrittenIsRefused(test *testing.T) {
 	bad := []fitsio.Column{{Name: "Size", Format: badFormat}}
 	if err := fitstest.Write(&out, "T", bad, &row{}); err == nil {
 		test.Error("a column fitsio cannot make was written")
+	}
+}
+
+// The fault tests' words, each defined.
+const (
+	firstWrite = 0         // defined: the writer's first call, the primary HDU
+	noRoom     = "no room" // defined: what a refusing writer says
+)
+
+// onceWriter is a writer that refuses one call, counted from zero, and
+// takes every other.
+type onceWriter struct{ calls, refuse int }
+
+// Write takes what it is given, unless this is the call it refuses.
+func (out *onceWriter) Write(given []byte) (int, error) {
+	refused := out.calls == out.refuse
+	out.calls++
+	if refused {
+		return noBytes, errors.New(noRoom)
+	}
+	return len(given), nil
+}
+
+// the test: a primary header the writer refuses, though it takes
+// everything after, is still refused, with the writer's own error;
+// fitsio would otherwise refuse the table for want of a primary header,
+// in its own words, and the writer's error would be lost.
+func TestARefusedPrimaryHeaderIsReported(test *testing.T) {
+	columns := []fitsio.Column{{Name: "Size", Format: "E"}}
+	type row struct {
+		Size float32 `fits:"Size"`
+	}
+	out := &onceWriter{refuse: firstWrite}
+	err := fitstest.Write(out, "T", columns, &row{})
+	if err == nil || !strings.Contains(err.Error(), noRoom) {
+		test.Errorf("a refused primary header gave %v", err)
+	}
+}
+
+// the test: a row that does not fit the columns is refused: a single
+// value, not a struct, can fill only a table of one column.
+func TestARowThatDoesNotFitTheColumnsIsRefused(test *testing.T) {
+	columns := []fitsio.Column{{Name: "Size", Format: "E"},
+		{Name: "Mass", Format: "E"}}
+	var out bytes.Buffer
+	misfit := float32(fractional)
+	if err := fitstest.Write(&out, "T", columns, &misfit); err == nil {
+		test.Error("a row of the wrong kind was written")
 	}
 }

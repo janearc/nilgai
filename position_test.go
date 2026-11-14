@@ -63,3 +63,38 @@ func TestNewPositionRefuses(test *testing.T) {
 		}
 	}
 }
+
+// The north Galactic pole's position, in degrees, and the scan around it.
+const (
+	// poleRA is the pole's right ascension.
+	poleRA = 192.85948
+	// poleDec is the pole's declination.
+	poleDec = 27.12825
+	// poleScan is how many successive float64 declinations below the pole
+	// the scan visits. On the machine this was written on, the sine rounds
+	// past one a few hundred steps down, so this is well past that.
+	poleScan = 2000
+	// poleTol is how far from a right angle the latitude may be, in degrees.
+	poleTol = 1e-5
+)
+
+// the test: a sine that rounding pushes past one is held at one, so the
+// latitude is a right angle and not NaN. Rounding differs by machine (a
+// fused multiply-add changes the sum), so no one position is trusted to
+// reach the clamp: the test scans declinations just below the pole and
+// requires every one to come out as a right angle.
+func TestGalacticLatitudeSurvivesRounding(test *testing.T) {
+	dec := poleDec
+	for step := range poleScan {
+		position, err := nilgai.NewPosition(poleRA, dec)
+		if err != nil {
+			test.Fatal(err)
+		}
+		if got := position.GalacticLatitude(); math.IsNaN(got) ||
+			math.Abs(got-nilgai.RightAngle) > poleTol {
+			test.Errorf("step %d, dec %v: b is %v, want %v", step, dec,
+				got, nilgai.RightAngle)
+		}
+		dec = math.Nextafter(dec, math.Inf(-positive))
+	}
+}

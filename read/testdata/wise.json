@@ -23,6 +23,10 @@
   ],
   "differenceStep": {"mag": 13, "err": 0.01, "rel": 1e-3},
   "goodZeroPoints": {"data": "{\"W1\": 3, \"W2\": 2, \"W3\": 5, \"W4\": 7}", "flux": 2},
+  "undecodableZeroPoints": [
+    {"name": "a text W4 after a good W4", "data": "{\"W1\": 1, \"W2\": 1, \"W3\": 1, \"W4\": 1, \"W4\": \"text\"}"},
+    {"name": "a text W1 among good bands", "data": "{\"W1\": \"text\", \"W2\": 1, \"W3\": 1, \"W4\": 1}"}
+  ],
   "brokenZeroPoints": [
     {"name": "not json", "data": "nope"},
     {"name": "missing W1", "data": "{\"W2\": 1, \"W3\": 1, \"W4\": 1}", "band": "W1"},

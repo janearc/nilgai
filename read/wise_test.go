@@ -22,7 +22,10 @@ type wiseFixture struct {
 	Flux, FluxRefused []wiseCase
 	DifferenceStep    struct{ Mag, Err, Rel Num }
 	BrokenZeroPoints  []wiseCase
-	GoodZeroPoints    wiseCase
+	// UndecodableZeroPoints holds documents that fail to decode, but only
+	// after every key is read.
+	UndecodableZeroPoints []wiseCase
+	GoodZeroPoints        wiseCase
 }
 
 func loadWise(test *testing.T) wiseFixture {
@@ -144,6 +147,23 @@ func TestReadWiseZeroPointsReadsGoodData(test *testing.T) {
 		got, err := points.For(bandNamed(name))
 		if err != nil || got != nilgai.Jansky(float64(want)) {
 			test.Errorf("%s: %v, %v", name, got, err)
+		}
+	}
+}
+
+// TestReadWiseZeroPointsSaysWhenTheDocumentDoesNotDecode is an anti-test.
+// A document that fails to decode only after its keys are read, so that
+// what was read could pass for good data, is refused with the decoding
+// error and not with a later check's.
+func TestReadWiseZeroPointsSaysWhenTheDocumentDoesNotDecode(
+	test *testing.T) {
+	const decoding = "WISE zero points: "
+	for _, each := range loadWise(test).UndecodableZeroPoints {
+		got, err := read.ReadWiseZeroPoints([]byte(each.Data))
+		if err == nil || got != (read.WiseZeroPoints{}) ||
+			!strings.HasPrefix(err.Error(), decoding) {
+			test.Errorf("%s: %v and %v, want an error that starts %q",
+				each.Name, got, err, decoding)
 		}
 	}
 }

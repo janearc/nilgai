@@ -175,3 +175,18 @@ func TestReadFilterBandsRefusesBadDocs(test *testing.T) {
 		}
 	}
 }
+
+// brokenButReadable is a document with one good filter, X, and a second
+// whose name is a number: decoding it fails, but only after X is read.
+const brokenButReadable = `{"filters": [{"name": "X",
+"from": {"value": 1, "unit": "um"}, "to": {"value": 2, "unit": "um"}},
+{"name": 5}]}`
+
+// the anti-test: a document that does not decode is refused, even when
+// the filter asked for was read before the fault.
+func TestReadFilterBandsRefusesADocThatFailsToDecode(test *testing.T) {
+	_, _, err := band.ReadFilterBands([]byte(brokenButReadable), "X")
+	if err == nil || !strings.HasPrefix(err.Error(), "filters: ") {
+		test.Errorf("got %v, want a filters: error", err)
+	}
+}

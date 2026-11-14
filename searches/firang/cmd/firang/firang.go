@@ -101,6 +101,9 @@ type setting struct {
 	made             solver
 	span             measure.Duration
 	steps, batch     int
+	// reversed runs every star forward instead of back: the control,
+	// since a star run back with its velocity turned is run forward.
+	reversed bool
 }
 
 // settingFor is the setting from the ledger, with a solver opened over
@@ -183,6 +186,9 @@ type outcome struct {
 // solver is the error.
 func (at setting) run(stars []orbit.State, span measure.Duration,
 	steps int) ([]outcome, error) {
+	if at.reversed {
+		stars = turned(stars)
+	}
 	outcomes := make([]outcome, len(stars))
 	for first := firstStar; first < len(stars); first += at.batch {
 		last := min(first+at.batch, len(stars))
@@ -301,4 +307,16 @@ func opened(path string) (*gaia.Catalogue, *os.File, error) {
 		return nil, nil, err
 	}
 	return catalogue, file, nil
+}
+
+// turned is each star with its velocity turned around, its place kept.
+func turned(stars []orbit.State) []orbit.State {
+	turned := make([]orbit.State, len(stars))
+	for at, star := range stars {
+		numbers := star.Numbers()
+		x, y, z := numbers.At()
+		vx, vy, vz := numbers.Moving()
+		turned[at] = orbit.StateOf(x, y, z, -vx, -vy, -vz)
+	}
+	return turned
 }

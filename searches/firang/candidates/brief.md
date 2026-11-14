@@ -1,8 +1,12 @@
-# firang: seven fast stars that trace back to Sgr A*
+# firang: seven fast stars whose paths pass near Sgr A*
 
 A brief on firang's candidates, written 2026-11-06. It is unreviewed,
 and a reader is welcome to be the review. Write anything you make in
 your own scratch, not in this repository, and delete nothing.
+
+(Revised 2026-11-13: the control and the radial-velocity quality
+columns are now in; the title, the shares in brackets and the status of
+4385671099714045824 are corrected.)
 
 ## The question
 
@@ -27,9 +31,12 @@ gives. One of the two is already published as a hypervelocity star.
 - The rule, from `numbers.yaml`: speed through the galaxy now of 400
   km/s or more, a share within 100 pc of 0.2 or more, and a radial
   velocity error of 5 km/s or less.
-- The same seven clear the speed and the share at 10,000 draws as at
-  100, and no other star does. Of 996 screened stars at 400 km/s or
-  more, 18 sit between 0.1 and 0.2.
+- At 10,000 draws these seven clear the speed and the share, and no
+  other star does. Of 996 stars at 400 km/s or more, 18 sit between
+  0.1 and 0.2.
+- At 100 draws eight did, not the same: six of these, with
+  4095731841998278912 and 4111098272950981632; 6760416924931944832
+  drew 0.17. (Corrected 2026-11-07; it said the same seven.)
 - `seven.tsv` beside this file holds the seven's rows, every column
   the draws verb writes. The folders still carry the first pass's
   figures at 100 draws.
@@ -43,13 +50,18 @@ reach a share of 0.2: 18%.
 
 So a star really thrown from Sgr A*, seen from here with errors like
 these, usually misses the cut. One that clears it is consistent with
-having been thrown, not shown to have been. How often a fast star that
-was not thrown clears it has not been measured.
+having been thrown, not shown to have been.
+
+The control has since been run: [control.md](../control.md). Run
+forward, as many stars meet the rule's speed and share falling in as
+climbing out, 7 and 7. That bounds an excess: none found, about four
+either way not ruled out. It does not show that no star was thrown.
 
 ## The seven
 
 Shares are of draws passing within 100 pc of Sgr A*, at 10,000 draws,
-with the first pass's share at 100 in brackets.
+with in brackets the share of cmd/firang's own run at 100 draws. The
+folders carry the scratch program's run, not that one.
 
 ```
 4094201527955913856   set aside, radial velocity error past the rule
@@ -88,7 +100,7 @@ from the centre   3.44 kpc now, moving 401 km/s, 400 outward
 share             0.305 (0.36)
 nearest pass      median 158 pc, 16th to 84th percentile 69 to 342
 
-4385671099714045824   candidate
+4385671099714045824   candidate, velocity in dispute
 place             ra 251.24756, dec 2.00623 degrees
 distance          3.54 kpc, parallax 19.6 times its error
 radial velocity   -381.5 +- 3.22 km/s
@@ -146,7 +158,7 @@ and DR17 (2022ApJS..259...35A), APOGEE Net (2022AJ....163..152S), and
 a paper on the outermost halo's metallicity (2020ApJ...894...34D).
 
 That suggests APOGEE observed it, so a spectrum and abundances may
-already exist. They have not been looked at.
+already exist. They do: the next section reads them.
 
 **The other five** are not in SIMBAD. SIMBAD does not index every
 large catalogue's table, so this says only that no paper it knows of
@@ -221,16 +233,16 @@ survey.
 
 ## Where to push
 
-1. **No control for stars not thrown.** The validation shows how
-   often a thrown star clears the rule, not how often an ordinary fast
-   star does. Without that, a share of 0.3 is not evidence of origin.
+1. **The control's limits.** It cannot tell plunging orbits from
+   wrong radial velocities. Its wider counts are uneven and not
+   explained. See [control.md](../control.md).
 2. **The parallax.** The draws use Gaia's formal errors only. The
    seven's parallaxes are 0.17 to 0.28 mas. Apply DR3's zero point
    and an error inflation, and see whether the shares hold.
-3. **The radial velocities.** Gaia DR3's own quality columns for the
-   six APOGEE has not confirmed, and the eclipsing-binary flag for
-   4094201527955913856. Fetching them is an archive query, which waits
-   on the observatory owner's yes.
+3. **The radial velocities.** Gaia's quality columns are in
+   [rv-quality.md](../rv-quality.md), but not for 4037334576111139712,
+   6736906690592556672 or 6760416924931944832. Still open: Gaia against
+   LAMOST for 4385671099714045824; 4094201527955913856's binary flag.
 4. **4094201527955913856 in the papers.** Read 2023ApJ...944L..39L
    and compare its traceback with this one's.
 5. **The rule.** It was picked with the first pass. 6760416924931944832

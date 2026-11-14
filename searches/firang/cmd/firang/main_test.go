@@ -216,8 +216,9 @@ type sized struct {
 	Size float32 `fits:"size"`
 }
 
-// refusingOpener is a mocked opener whose solver refuses every call,
-// not as a runaway; it may be opened and closed any number of times.
+// refusingOpener is a mocked opener whose solver refuses a call, not as a
+// runaway; it may be opened and closed any number of times. A second call
+// fails the test on the call.
 func refusingOpener(test *testing.T) *Mockopener {
 	controller := gomock.NewController(test)
 	open, made := NewMockopener(controller), NewMocksolver(controller)
@@ -225,6 +226,49 @@ func refusingOpener(test *testing.T) *Mockopener {
 		AnyTimes()
 	made.EXPECT().Close().AnyTimes()
 	made.EXPECT().Back(gomock.Any(), gomock.Any(), gomock.Any()).
-		Return(nil, nil, errDevice).AnyTimes()
+		Return(nil, nil, errDevice).MaxTimes(oneLine)
 	return open
+}
+
+// The main test's own numbers, each defined.
+const (
+	exitFailed = 1 // defined: pzm's exit when a verb ran and failed
+	onlyOnce   = 1 // defined: main leaves the process once
+	firstExit  = 0 // defined: the first time main leaves
+)
+
+// the test: main hands run the arguments after the program's name, and
+// hands exit the code run gives. "screen" with no flags runs and fails
+// for want of its numbers, which is code 1. With the name kept, the
+// name is taken for a verb and refused, code 2; with the verb dropped,
+// nothing is asked: the help is printed, code 0. "screen" needs no file,
+// so the code alone says which arguments main passed on.
+func TestMainExitsWithWhatRunReturns(test *testing.T) {
+	arguments, leave := os.Args, exit
+	test.Cleanup(func() { os.Args, exit = arguments, leave })
+	quiet(test)
+	os.Args = []string{"firang", "screen"}
+	var codes []int
+	exit = func(code int) { codes = append(codes, code) }
+	main()
+	if len(codes) != onlyOnce || codes[firstExit] != exitFailed {
+		test.Errorf("main left with %v, want one exit of code %d", codes,
+			exitFailed)
+	}
+}
+
+// quiet points standard output and error at a file for the rest of the
+// test, so that what main writes does not reach the test's own output.
+func quiet(test *testing.T) {
+	test.Helper()
+	sink, err := os.Create(filepath.Join(test.TempDir(), "sink"))
+	if err != nil {
+		test.Fatal(err)
+	}
+	out, errs := os.Stdout, os.Stderr
+	test.Cleanup(func() {
+		os.Stdout, os.Stderr = out, errs
+		sink.Close()
+	})
+	os.Stdout, os.Stderr = sink, sink
 }

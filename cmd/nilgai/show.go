@@ -53,9 +53,11 @@ func show(call pzm.Call, source band.ProfileSource,
 	if err != nil {
 		return err
 	}
-	reader, err := profile.Current()
-	if err != nil {
-		return err
+	// In libreadme v0.1.0, Current reads an embedded file system and does
+	// not fail; the check is kept for a version that can.
+	reader, noProfile := profile.Current()
+	if noProfile != nil {
+		return noProfile
 	}
 	var skies []*sky.Sky
 	for _, width := range wanted.widths {

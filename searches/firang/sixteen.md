@@ -145,15 +145,30 @@ below -600 km/s). The two picked other stars than these.
 None is in APOGEE DR17's allStar or GALAH DR4's allstar either, so no
 second radial velocity was found for any of them.
 
+## Since, Gaia's own account of the velocities
+
+Asked 2026-11-07, with the observatory owner's yes; the whole is in
+[rv-quality.md](rv-quality.md). All sixteen used method 2, from 2 to 7
+transits, at an expected signal to noise of 2.07 to 4.84: DR3 removed
+every velocity under 2 before it was published.
+
+In 13 of the sixteen half or more of the transits were deblended; in 9,
+all or all but one. Eleven have no grvs_mag. Their columns are the
+profile of what DR3 cut at its edges, and bear out the reading under
+review here. DR4's transit velocities would test it star by star.
+
 ## Where each claim comes from
 
 - Measured in these runs: every number above but in "Since".
 - Read on 2026-11-06: SIMBAD's ids, object types and paper titles,
   and the two survey files.
-- Recalled, not read: that Gaia DR3 has spurious large radial
-  velocities for faint stars, worst in crowded fields. Also that
-  hundreds of real stars this fast this close would far exceed the
-  known hypervelocity stars. Treat both as hypotheses.
+- Read on 2026-11-07: ESA's validation of DR3's velocities, section
+  6.5.2 of its documentation. Before release it removed some 34,000
+  stars as spurious high-velocity stars, and says that list was not
+  complete. Spurious large velocities in DR3 are no longer a guess.
+- Recalled, not read: that they are worst for faint stars in crowded
+  fields, and that hundreds of real stars this fast this close would
+  far exceed the known hypervelocity stars. Treat both as hypotheses.
 
 ## Where to push
 
@@ -175,12 +190,12 @@ second radial velocity was found for any of them.
    `noisy()`, ra_error is taken as the error of right ascension times
    the cosine of the declination, in mas, and converted to an angle
    through the cosine. Check the units and the conversion.
-7. **The decisive check, not yet done.** Gaia DR3's own
-   radial-velocity quality columns for these sixteen: the number of
-   transits, the template temperature, the fit statistics. The column
-   names are recalled, and the product here does not carry them.
-8. Fetching those columns is an archive query, which waits on the
-   observatory owner's yes.
+7. **The decisive check, done 2026-11-07.** Gaia DR3's own
+   radial-velocity quality columns for these sixteen, read from the
+   archive through celestial-data's gaia-rv: see "Since, Gaia's own
+   account" above, and [rv-quality.md](rv-quality.md).
+8. What is left of it is DR4's transit velocities, due 2 December
+   2026, which DR3 does not publish.
 
 ## Reproduce
 

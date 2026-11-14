@@ -128,3 +128,16 @@ func TestNewErrorEllipseRefuses(test *testing.T) {
 		}
 	}
 }
+
+// the test: an ellipse whose axes are equal is a circle, and is accepted.
+func TestNewErrorEllipseAcceptsACircle(test *testing.T) {
+	// radius is the length given for both axes, in arcseconds; any
+	// positive length would do.
+	const radius = 1.5
+	got, err := nilgai.NewErrorEllipse(radius, radius, none,
+		nilgai.OneSigma())
+	if err != nil || got.StatedSemiMajor() != radius ||
+		got.StatedSemiMinor() != radius {
+		test.Errorf("a circle: %+v, %v", got, err)
+	}
+}

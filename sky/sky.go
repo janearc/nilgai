@@ -279,7 +279,8 @@ func Strip(skies []*Sky, sources []nilgai.Source,
 // none is the zero count.
 const none = 0
 
-// one accounts for the n - 1 gaps between n panels.
+// one is a count of one: the gap fewer than the panels, and the last step
+// of a count.
 const one = 1
 
 // place returns where a position falls on the picture, in pixels from the
@@ -318,11 +319,14 @@ func (sky Sky) ellipse(picture *image.RGBA, source nilgai.Source,
 const fullTurn = 2 * math.Pi
 
 // cross draws the mark as two lines through it. Each arm is a share of
-// the picture's width, set by the style's cross.
+// the picture's width, set by the style's cross. The pen steps one pixel
+// at a time from one end of the arm, so an arm that is not a whole number
+// of pixels ends short of its far end. An arm below none draws nothing.
 func (sky Sky) cross(picture *image.RGBA, mark nilgai.Position) {
 	x, y := sky.place(mark)
 	arm := sky.style.cross * float64(sky.pixels)
-	for along := -arm; along <= arm; along++ {
+	for step := range int(math.Floor(arm+arm)) + one {
+		along := float64(step) - arm
 		pen(picture, x+along, y, sky.style.line, sky.mark)
 		pen(picture, x, y+along, sky.style.line, sky.mark)
 	}

@@ -19,7 +19,7 @@ measured, are here as the first pass found them, unreviewed:
 - [6760416924931944832](6760416924931944832/README.md)
 
 The other two, 4094201527955913856 and 4066702325525092736, are set
-aside. They are faint, with radial velocities near -680 km/s, and are
-suspect for the reason [sixteen.md](../sixteen.md) gives.
+aside: faint, near -680 km/s. Gaia's own columns for the second are the
+sixteen's; for the first they are not ([rv-quality.md](../rv-quality.md)).
 
-[brief.md](brief.md): the seven at 10,000 draws, and the literature.
+[brief.md](brief.md): the seven at 10,000 draws; [archives.md](archives.md): their data.

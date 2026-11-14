@@ -261,13 +261,15 @@ func (solver *refusingAfter) back(stars []orbit.State, span measure.Duration,
 }
 
 // refusingSetting is a setting over the published frame whose solver
-// answers so many calls, then refuses.
+// answers so many calls, then refuses once. The refusal is the last call:
+// a run that asks again after it fails the test on the call, as a run
+// that loops on a refusal would otherwise never end.
 func refusingSetting(test *testing.T, calls int) setting {
 	test.Helper()
 	made := NewMocksolver(gomock.NewController(test))
 	solver := &refusingAfter{left: calls}
 	made.EXPECT().Back(gomock.Any(), gomock.Any(), gomock.Any()).
-		DoAndReturn(solver.back).AnyTimes()
+		DoAndReturn(solver.back).MaxTimes(calls + oneLine)
 	frame, err := published{}.Frame()
 	if err != nil {
 		test.Fatal(err)

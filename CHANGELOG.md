@@ -1,5 +1,30 @@
 # changelog
 
+## v0.0.5 2026-11-13
+
+- `firang screen` and `firang draws` take `--reversed`, which runs every
+  star forward instead of back: the control for the search
+- the control's result, in `searches/firang/control.md`: 7 stars meet
+  the rule's speed and share falling in, and 7 climbing out. it bounds
+  an excess of outgoing stars; it does not show that none was thrown
+- Gaia's radial-velocity quality columns for the nineteen stars, in
+  `searches/firang/rv-quality.md`; the velocity of 4385671099714045824
+  is in dispute
+- a `findings.md` for each of the seven candidates: what every
+  celestial-data archive holds of its star, and what was read of it.
+  `candidates/archives.md` lists them
+- `searches/firang-2`: the brief for the next search, every star whose
+  spectrum can be got, read for the ash of rock it has eaten. of the
+  search itself only the dose, below, is built
+- `searches/firang-2/dose`: the rise in a star's surface abundances
+  from rock it swallows, by element. rock holding hydrogen is refused,
+  and so is rock bringing an element the layer has none of
+- every mutant of nilgai's own code is killed by a test, or is in
+  `.mutants` with why no test can tell it
+- `game run papers` in `searches/firang-2` brings its papers from arXiv
+  with celestial-data; the copies are not in a release
+- go.mod asks for go 1.27.3
+
 ## v0.0.4 2026-11-06
 
 - created `searches` component

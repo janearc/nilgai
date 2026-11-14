@@ -70,6 +70,7 @@ func (runs runner) draws(call pzm.Call) error {
 	if err != nil {
 		return err
 	}
+	at.reversed = call.On("reversed")
 	defer at.made.Close()
 	random := rand.New(rand.NewPCG(by.seed, by.seed))
 	drawn, left, err := at.drawAll(catalogue, stars, *by, random)

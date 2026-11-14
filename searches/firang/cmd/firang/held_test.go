@@ -40,6 +40,7 @@ const (
 	equalOrder    = 0                   // defined: what a sort reads as equal
 	twoDraws      = 2                   // defined: draws a star, four stars a batch
 	longID        = 4037334576111139712 // defined: an id past what a float holds to the unit
+	twelfthRow    = 12                  // defined: two digits; 13 in base 11
 	folderMode    = 0o755               // defined: a folder its owner writes and all read
 	fileMode      = 0o644               // defined: a file its owner writes and all read
 	speedCut      = 400                 // defined: km/s, the tests' candidate speed
@@ -595,11 +596,13 @@ func TestTheEdgesFallTheirWay(test *testing.T) {
 		"batch of 4") {
 		test.Errorf("a star at the batch's end gave %v", err)
 	}
-	path := tableOf(test, strings.Join(screenColumns, "\t")+"\n0\t"+
-		strconv.FormatInt(longID, decimal)+"\t1\t1\n")
+	path := tableOf(test, strings.Join(screenColumns, "\t")+"\n"+
+		strconv.Itoa(twelfthRow)+"\t"+strconv.Itoa(longID)+"\t1\t1\n")
 	stars, err := screenedFrom(path)
-	if err != nil || stars[firstLine].id != longID {
-		test.Errorf("the long id read back as %v, %v", stars, err)
+	if err != nil || stars[firstLine].id != longID ||
+		stars[firstLine].row != twelfthRow {
+		test.Errorf("the long id and the twelfth row read back as %v, "+
+			"%v", stars, err)
 	}
 }
 

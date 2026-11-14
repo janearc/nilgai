@@ -1,0 +1,95 @@
+# The papers firang 2 rests on: each one's arXiv id, the sha256 of its
+# copy, and what of it has been read.
+#
+# The copies are not in a release. Six are in git; `game run papers` in
+# this folder brings all seven from arXiv into sources/, by the ids in
+# papers.txt, with celestial-data. copy: says where git keeps a copy;
+# two are firang's, in its sources/.
+mishra-2026:
+  title: "Active Galactic Nucleus Tori: Potential Birthplace to Millions of Planets"
+  authors: Mishra, Lyra, McKernan, Mac Low, Ford, Cook
+  arxiv: 2605.19241v2
+  copy: ../firang/sources/2605.19241.pdf
+  sha256: e899f320f053224a36d76f55886be6173b734f496030adb91965b2c026854ac7
+  read: "2026-11-09: whole, pages 1 to 16. The bodies are pure dust,
+    Z = 1, 'predominantly silicate', degenerate at about half the mass a
+    hydrogen body would be; no composition is given beyond that. The
+    disk model, equations 1 to 14 and 24 to 25, is for 1e7 to 1e9 suns."
+miquelarena-2024:
+  title: "The largest metallicity difference in twin systems: High-precision abundance analysis of the benchmark pair Krios & Kronos"
+  authors: Miquelarena, Saffe, Flores, Petrucci, Yana Galarza, Alacoria, Jaque Arancibia, Jofré, Montenegro Armijo, Gunella
+  arxiv: 2406.06705v2
+  journal: A&A 688, A73 (2024)
+  copy: ../firang/sources/2406.06705.pdf
+  sha256: e25a37245a08356b1095e430db7c6a2befc13c5334ba4507a690b34aac9455a8
+  read: "2026-11-09: pages 1 to 9. Kronos's convective envelope is
+    0.017 suns; TERRA fits 27.8 Earth masses of rock (19.9 terrestrial,
+    7.9 meteoritic) to a refractory excess of about 0.23 dex. The dose
+    check; the gap to a sum by hand is open."
+yana-galarza-2016:
+  title: "Serendipitous discovery of the faint solar twin Inti 1"
+  authors: Yana Galarza, Meléndez, Cohen
+  arxiv: 1603.01245v1
+  journal: A&A 589, A65 (2016)
+  copy: sources/1603.01245v1.pdf
+  sha256: 74aff595a0380d0a6adff3528e2ac45d832db51d2f09c69e5ec8a647ca1c0671
+  read: "2026-11-09: pages 6, 7 and 9 (appendix A). TERRA, after
+    Chambers 2010: solar abundances from Asplund et al. 2009, convective
+    masses from Siess et al. 2000, CM chondrites from Wasson & Kallemeyn
+    1988, the Earth from Allègre et al. 2001. A.5 is the dose's own
+    dilution. A.1 scales the envelope's metals by the star's [Fe/H]; for an
+    engulfer the present value is already raised by the rock. Whether that
+    explains the gap in dose/kronos.md is not confirmed: the paper does not
+    say which elements A.2 sums."
+asplund-2009:
+  title: "The chemical composition of the Sun"
+  authors: Asplund, Grevesse, Sauval, Scott
+  arxiv: 0909.0948v1
+  journal: ARA&A 47, 481 (2009)
+  copy: sources/0909.0948v1.pdf
+  sha256: e89e9711766cbbe8d9afd9c1a6f58a045baa4c888d73dc40de15995a771a5c6f
+  read: "2026-11-09: Table 1, page 42. Each element's log abundance on
+    the scale H = 12, the present-day photosphere beside CI carbonaceous
+    chondrites (Lodders, Palme & Gail 2009) on the same scale: Fe 7.50 ±
+    0.04 and 7.45 ± 0.01, Mg 7.60 and 7.53, Si 7.51 and 7.51. One table
+    gives the layer and a chondritic rock. Table 4, page 46: the
+    present-day photosphere has X = 0.7381, Y = 0.2485, Z = 0.0134
+    (proto-solar 0.7154, 0.2703, 0.0142). Mass fractions by element still
+    need atomic weights from a primary source (IUPAC's, not on arXiv)."
+wang-2018:
+  title: "The elemental abundances (with uncertainties) of the most Earth-like planet"
+  authors: Wang, Lineweaver, Ireland
+  arxiv: 1708.08718v1
+  journal: Icarus (2018), doi 10.1016/j.icarus.2017.08.024
+  copy: sources/1708.08718v1.pdf
+  sha256: 12e40de9b3e38ad077951ff39066571da49a571a2393f187cc6b3ae886491c46
+  chosen: "in place of Allègre et al. 2001, which TERRA uses and the
+    arXiv adapter cannot reach; our choice, cited as such."
+  read: "2026-11-09: Table 1, page 7, bulk Earth in the last column, by
+    mass (ppm unless marked): O 30.8 ± 0.7 wt%, Mg 15.1 ± 0.2, Al 1.54 ±
+    0.09, Si 16.0 ± 0.8, Ca 1.67 ± 0.10, Fe 31.2 ± 1.0, Ni 1.77 ± 0.08.
+    Mass fractions direct: the rock needs no atomic weights."
+lodders-2009:
+  title: "Abundances of the elements in the solar system"
+  authors: Lodders, Palme, Gail
+  arxiv: 0901.1149v2
+  journal: Landolt-Börnstein VI/4B, chapter 4.4 (2009), doi 10.1007/978-3-540-88055-4_34
+  copy: sources/0901.1149v2.pdf
+  sha256: 07b4a01d456894009c535df69f904e4edf7ad68cf3cd5d88a6723306fe9abefa
+  read: "2026-11-09: tables listed whole; pages 29 and 30 read. It does
+    not tabulate atomic weights, so it is not the weights' source. Table
+    7: present-day X 0.7390, Y 0.2469, Z 0.0141. Table 8: present-day
+    solar mass % for ten elements, two decimals (O 0.63, C 0.22, Ne 0.17,
+    Fe 0.12, N 0.07, Si 0.07, Mg 0.06, S 0.03): too coarse for the check
+    alone. Table 10, page 33, the isotopes' shares of each element's
+    atoms, is read into celestial's research data, where package elements
+    weighs it with AME 2020's masses for the atomic weights."
+lei-2016:
+  title: "IGR J12580+0134: the first tidal disruption event with an off-beam relativistic jet"
+  authors: Lei, Yuan, Zhang, Wang
+  arxiv: 1511.01206v1
+  journal: ApJ 816, 20 (2016)
+  copy: not in git; game run papers brings it into sources/
+  sha256: 054af24560aa199c4f2b20561235e49ebda7446a0d9e7ed23250c4494164bbb9
+  read: "2026-11-08: the abstract, for the masses (a body of 8 to 40
+    Jupiter masses). Not yet read whole."

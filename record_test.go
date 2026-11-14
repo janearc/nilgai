@@ -291,3 +291,25 @@ func TestEveryCatalogueIsAccepted(test *testing.T) {
 		}
 	}
 }
+
+// the test: a filter covering one band, first and last the same, is
+// accepted.
+func TestNewDetectionAcceptsOneBand(test *testing.T) {
+	w1 := loadWorld(test).W1.build()
+	if _, err := nilgai.NewDetection(w1.name, w1.first, w1.first,
+		nilgai.EnergyFlux(unit), nilgai.EnergyFlux(unit)); err != nil {
+		test.Error(err)
+	}
+}
+
+// the test: every named quality, the last of them Bad, is accepted.
+func TestWithReadingAcceptsEveryQuality(test *testing.T) {
+	read := loadWorld(test)
+	plain := read.density(test, read.W1.build())
+	for _, each := range []nilgai.Quality{nilgai.Good, nilgai.Doubtful,
+		nilgai.Bad} {
+		if _, err := plain.WithReading(each, nil); err != nil {
+			test.Errorf("%v was refused: %v", each, err)
+		}
+	}
+}

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"image/png"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -73,4 +74,39 @@ type closedWriter struct{}
 // Write fails as a closed file does.
 func (closedWriter) Write([]byte) (written int, err error) {
 	return written, os.ErrClosed
+}
+
+// TestMainExitsWithWhatRunReturns is the test: main hands run the
+// arguments after the program's name, and hands exit the code run gives.
+// "show" with no flags runs and fails, which is code 1. With the name
+// kept the name is refused, code 2, and with the verb dropped no verb
+// is given at all.
+func TestMainExitsWithWhatRunReturns(test *testing.T) {
+	arguments, leave := os.Args, exit
+	test.Cleanup(func() { os.Args, exit = arguments, leave })
+	quiet(test)
+	os.Args = []string{"nilgai", "show"}
+	var codes []int
+	exit = func(code int) { codes = append(codes, code) }
+	main()
+	if len(codes) != one || codes[none] != exitFailed {
+		test.Errorf("main left with %v, want one exit of code %d", codes,
+			exitFailed)
+	}
+}
+
+// quiet points standard output and error at a file for the rest of the
+// test, so that what main writes does not reach the test's own output.
+func quiet(test *testing.T) {
+	test.Helper()
+	sink, err := os.Create(filepath.Join(test.TempDir(), "sink"))
+	if err != nil {
+		test.Fatal(err)
+	}
+	out, errs := os.Stdout, os.Stderr
+	test.Cleanup(func() {
+		os.Stdout, os.Stderr = out, errs
+		sink.Close()
+	})
+	os.Stdout, os.Stderr = sink, sink
 }

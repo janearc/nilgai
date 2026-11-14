@@ -249,6 +249,29 @@ func TestAllWISENamesTheBadCell(test *testing.T) {
 	}
 }
 
+// thirdRow is the number of a row that follows two others.
+const thirdRow = 3
+
+// TestAllWISENumbersEachRow checks that, after two good rows, a row that
+// cannot be read is a RowError that numbers it third, and that a row torn
+// after two good rows is an error that numbers it third too.
+func TestAllWISENumbersEachRow(test *testing.T) {
+	read := loadAllwise(test)
+	_, errs := readAllwise(test, read, read.Good, read.Good,
+		read.BadRows[none].Row)
+	var row *nilgai.RowError
+	if len(errs) != one || !errors.As(errs[none], &row) ||
+		row.Row() != thirdRow {
+		test.Errorf("a bad third row: %v, want a RowError for row %d",
+			errs, thirdRow)
+	}
+	_, errs = readAllwise(test, read, read.Good, read.Good, read.Stray)
+	want := fmt.Sprintf("row %d: ", thirdRow)
+	if len(errs) != one || !strings.Contains(errs[none].Error(), want) {
+		test.Errorf("a torn third row: %v, want it to say %q", errs, want)
+	}
+}
+
 // TestAllWISERefusesTables checks that a table without a column nilgai
 // needs, or with no columns at all, is yielded once as an error that is
 // not a row's, and ends the read.

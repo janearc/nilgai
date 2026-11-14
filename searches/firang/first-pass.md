@@ -26,6 +26,9 @@ radial velocities well measured, are consistent with it:
 6760416924931944832   402 km/s   22%
 ```
 
+Since 2026-11-07, the velocity of 4385671099714045824 is in
+dispute: [rv-quality.md](rv-quality.md).
+
 Sixteen faster stars close to the Sun looked like thrown stars. They
 miss Sgr A* by hundreds of parsecs, where thrown stars seen as well
 would not.
@@ -45,3 +48,14 @@ settle it; that number is for the search to choose.
 
 Next: Gaia's radial-velocity quality columns for the candidates; then
 spectra.
+
+Since, 2026-11-07: Gaia's radial-velocity quality columns have been
+asked for: [rv-quality.md](rv-quality.md).
+
+Since, 2026-11-13, reworded: the seven are the five above and the two
+set aside. Run forward as a control, 7 meet the rule's speed and share
+falling in, and 7 climbing out. That bounds an excess: none found, and
+about four either way not ruled out.
+
+It does not show that no star was thrown. It cannot tell plunging
+orbits from wrong radial velocities. That is [control.md](control.md).
